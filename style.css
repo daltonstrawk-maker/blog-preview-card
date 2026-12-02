@@ -1,98 +1,193 @@
+/* =====================================
+   1. CSS RESET & GLOBAL VARIABLES
+===================================== */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+:root {
+  --yellow: hsl(47, 88%, 63%);
+  --white: hsl(0, 0%, 100%);
+  --grey: hsl(0, 0%, 42%);
+  --black: hsl(0, 0%, 7%);
+}
+
 body {
   font-family: "Figtree", sans-serif;
-  background-color: hsl(47, 88%, 63%);
+  background-color: var(--yellow);
+  color: var(--black);
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  margin: 0;
 }
 
-.card {
-  max-width: 100%;
-  width: 320px;
-  height: 450px;
-  background-color: white;
-  margin: auto;
-  padding: 18px;
-  object-fit: contain;
-  border-radius: 18px;
-  box-shadow: 8px 8px 0px black;
-  transition: all 0.3s ease-in-out;
-  cursor: pointer;
+/* =====================================
+   2. MAIN PAGE LAYOUT
+===================================== */
+
+.main-container {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
 }
 
-.card:hover {
-  transform: translate(-5px, -5px);
-  box-shadow: 12px 12px 0px black;
-}
+/* =====================================
+   3. BLOG CARD CONTAINER
+===================================== */
 
-.card-img img {
+.blog-card {
   width: 100%;
-  height: 100%;
+  max-width: 384px;
+  background-color: var(--white);
+  border: 1px solid var(--black);
+  border-radius: 20px;
+  padding: 24px;
+
+  box-shadow: 8px 8px 0 var(--black);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* =====================================
+   4. ARTICLE IMAGE
+===================================== */
+
+.article-image {
   display: block;
+  width: 100%;
+  aspect-ratio: 336 / 200;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 
-.head {
-  margin-top: 15px;
+/* =====================================
+   5. ARTICLE HEADER
+===================================== */
+
+.article-header {
+  margin-top: 24px;
 }
 
-.label {
-  background-color: hsl(47, 88%, 63%);
-  padding: 4px;
+.article-category {
+  display: inline-block;
+  background-color: var(--yellow);
+  color: var(--black);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 4px 12px;
   border-radius: 4px;
+}
+
+.article-date {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 12px;
+}
+
+/* =====================================
+   6. ARTICLE TITLE
+===================================== */
+
+.article-title {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-top: 16px;
+}
+
+.article-title a {
+  color: var(--black);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.article-title a:hover {
+  color: var(--yellow);
+}
+
+.article-title a:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 4px;
+}
+
+/* =====================================
+   7. ARTICLE DESCRIPTION
+===================================== */
+
+.article-description {
+  color: var(--grey);
+  font-size: 16px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+/* =====================================
+   8. AUTHOR SECTION
+===================================== */
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.author-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-name {
+  font-size: 14px;
   font-weight: 800;
 }
 
-.date {
-  margin-top: 12px;
-  font-size: 14px;
+/* =====================================
+   9. CARD INTERACTION
+===================================== */
+
+.blog-card:hover {
+  transform: translate(-5px, -5px);
+  box-shadow: 13px 13px 0 var(--black);
 }
 
-.txt-box {
-  margin-top: 15px;
-}
-
-.txt-title {
-  font-size: 20px;
-  font-weight: 800px;
-  transition: color 0.3s ease;
-  cursor: pointer;
-}
-
-.txt-title:hover {
-  color: hsl(47, 88%, 63%);
-}
-
-.txt-content {
-  margin-top: 15px;
-  font-size: 15px;
-}
-
-.author {
-  margin-top: 25px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.author-img {
-  width: 30px;
-}
+/* =====================================
+   10. FOOTER
+===================================== */
 
 .attribution {
-  font-size: 0.6875rem;
   text-align: center;
+  font-size: 11px;
+  padding: 15px;
 }
+
 .attribution a {
-  color: hsl(228, 45%, 44%);
+  color: var(--black);
+}
+
+/* =====================================
+   11. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 375px) {
+  .blog-card {
+    padding: 20px;
+  }
+
+  .article-title {
+    font-size: 20px;
+  }
+
+  .article-description {
+    font-size: 14px;
+  }
 }
